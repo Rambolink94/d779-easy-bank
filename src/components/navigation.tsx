@@ -6,6 +6,7 @@ import { NavigationMenu, NavigationMenuItem, NavigationMenuList, navigationMenuT
 export interface NavOption {
 	readonly title: string;
 	readonly href: string;
+    readonly icon: ReactElement;
 }
 
 interface Props {
@@ -16,10 +17,13 @@ const Navigation = ({ navOptions }: Props): ReactElement => {
 	return (
 		<div>
 			<NavigationMenu>
-				<NavigationMenuList>
+				<NavigationMenuList className="gap-6">
 					{navOptions.map(option => (
 						<NavigationMenuItem key={option.title}>
-							<NavLink to={option.href} className={({ isActive }) => cn(navigationMenuTriggerStyle(), isActive ? 'border-b-primary border-b-2' : '')}>{option.title}</NavLink>
+							<NavLink to={option.href} className={({ isActive }) => cn(navigationMenuTriggerStyle(), isActive ? 'border-b-primary border-b-2' : '', 'gap-2')}>
+                                {option.icon}
+                                {option.title}
+                            </NavLink>
 						</NavigationMenuItem>
 					))}
 				</NavigationMenuList>

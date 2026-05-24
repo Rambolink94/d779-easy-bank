@@ -5,7 +5,9 @@ export function App() {
   return (
     <div className="min-h-svh p-6">
       <Header />
-      <Outlet />
+      <div className="max-w-2xl mx-auto px-4">
+        <Outlet />
+      </div>
     </div>
   )
 }

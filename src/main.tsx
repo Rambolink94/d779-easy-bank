@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client"
 import { ThemeProvider } from "@/components/theme-provider.tsx"
 import { createBrowserRouter, RouterProvider } from "react-router"
 import App from "./App.tsx"
+import { Toaster } from "./components/ui/sonner.tsx"
 import "./index.css"
 import AccountManagement from "./pages/account-management.tsx"
 import BillPayment from "./pages/bill-payment.tsx"
@@ -27,6 +28,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ThemeProvider>
         <RouterProvider router={router} />
+        <Toaster  />
     </ThemeProvider>
   </StrictMode>
 )
