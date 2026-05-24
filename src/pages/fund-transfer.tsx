@@ -32,7 +32,7 @@ const FundTransfer = (): ReactElement => {
                 <form onSubmit={onSubmit} className="grid gap-6">
                     <AccountField id="from-account" label="From Account"/>
 
-                    <AccountField id="to-account" label="To Account"/>
+                    <AccountField id="to-account" label="To Account" includeExternal/>
 
                     <Field>
                         <FieldLabel htmlFor="transfer-amount">Amount</FieldLabel>

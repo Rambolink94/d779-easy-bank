@@ -3,7 +3,7 @@ import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/componen
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
 import { Table, TableBody, TableCell, TableFooter, TableRow } from "@/components/ui/table";
-import { internalAccounts } from "@/data/data";
+import { accounts } from "@/data/data";
 import { RiArrowDownSLine, RiExchangeDollarLine, RiFileDownloadLine, RiMoreFill } from "@remixicon/react";
 import type { ReactElement } from "react";
 import { NavLink } from "react-router";
@@ -18,7 +18,7 @@ const Accounts = (): ReactElement => {
             <h2 className="mx-auto text-xl">Accounts</h2>
             <Separator className="mt-2 mb-6" />
             <div className="flex flex-col gap-6">
-                {internalAccounts.map(({ name, amount, accountNumber, transactions }) => (
+                {accounts.map(({ name, amount, accountNumber, transactions }) => (
                     <Card size="sm" key={name}>
                         <CardHeader>
                             <CardTitle>
