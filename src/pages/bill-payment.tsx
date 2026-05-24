@@ -20,6 +20,9 @@ const PayeeSelect = (): ReactElement => {
         if (value === 'add-payee') {
             // clear value if adding payee.
             setValue('');
+
+            toast.info('Payee creation WIP!', { position: 'top-center' });
+
             return;
         }
 
@@ -83,6 +86,7 @@ const BillPayments = (): ReactElement => {
     
     return (
         <>
+            <title>EasyBank | Bill Payment</title>
             <h2 className="mx-auto text-xl">Bill Payment</h2>
             <Separator className="mt-2 mb-6" />
             <Card className="p-6">

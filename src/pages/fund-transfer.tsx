@@ -30,6 +30,7 @@ const FundTransfer = (): ReactElement => {
 
     return (
         <>
+            <title>EasyBank | Fund Transfer</title>
             <h2 className="mx-auto text-xl">Fund Transfer</h2>
             <Separator className="mt-2 mb-6" />
             <Card className="p-6">

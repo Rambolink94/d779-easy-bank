@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider.tsx"
 import { createBrowserRouter, RouterProvider } from "react-router"
 import App from "./App.tsx"
 import { Toaster } from "./components/ui/sonner.tsx"
+import { TooltipProvider } from "./components/ui/tooltip.tsx"
 import "./index.css"
 import AccountManagement from "./pages/account-management.tsx"
 import BillPayment from "./pages/bill-payment.tsx"
@@ -27,8 +28,10 @@ const router = createBrowserRouter([
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ThemeProvider>
-        <RouterProvider router={router} />
-        <Toaster  />
+        <TooltipProvider>
+            <RouterProvider router={router} />
+            <Toaster  />
+        </TooltipProvider>
     </ThemeProvider>
   </StrictMode>
 )

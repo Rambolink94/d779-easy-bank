@@ -16,6 +16,7 @@ const toCurrencyString = (value: number): string => {
 const Accounts = (): ReactElement => {
     return (
         <>
+            <title>EasyBank | Accounts</title>
             <h2 className="mx-auto text-xl">Accounts</h2>
             <Separator className="mt-2 mb-6" />
             <div className="flex flex-col gap-6">
@@ -38,12 +39,12 @@ const Accounts = (): ReactElement => {
                                             <RiFileDownloadLine />
                                             Download Latest Statement
                                         </DropdownMenuItem>
-                                        <NavLink to={`fund-transfer?account=${name}`}>
+                                        {type === 'internal' && <NavLink to={`fund-transfer?account=${name}`}>
                                             <DropdownMenuItem>
                                                 <RiExchangeDollarLine />
                                                 Transfer Funds
                                             </DropdownMenuItem>
-                                        </NavLink>
+                                        </NavLink>}
                                     </DropdownMenuContent>
                                 </DropdownMenu>
                             </CardAction>
