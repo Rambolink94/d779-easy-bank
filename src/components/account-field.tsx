@@ -6,14 +6,15 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrig
 interface Props {
     readonly id: string;
     readonly label: string;
+    readonly value?: string;
     readonly includeExternal?: boolean;
 }
 
-const AccountField = ({ id, label, includeExternal = false }: Props): ReactElement => {
+const AccountField = ({ id, label, value, includeExternal = false }: Props): ReactElement => {
     return (
         <Field>
             <FieldLabel htmlFor={id}>{label}</FieldLabel>
-            <Select required>
+            <Select defaultValue={value} required>
                 <SelectTrigger id={id}>
                     <SelectValue placeholder="Select from account" />
                 </SelectTrigger>

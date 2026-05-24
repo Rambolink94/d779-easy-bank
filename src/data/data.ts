@@ -40,6 +40,13 @@ export const accounts: Account[] = [
         accountNumber: 5936,
         transactions: [],
     },
+    {
+        name: 'hsa',
+        type: 'external',
+        amount: 9_900.00,
+        accountNumber: 7836,
+        transactions: [],
+    },
 ];
 
 export const payees: Account[] = [

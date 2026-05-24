@@ -5,9 +5,13 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText, InputGroupTextarea } from "@/components/ui/input-group";
 import { Separator } from "@/components/ui/separator";
 import type { ReactElement } from "react";
+import { useSearchParams } from "react-router";
 import { toast } from "sonner";
 
 const FundTransfer = (): ReactElement => {
+    const [searchParams] = useSearchParams();
+    const account = searchParams.get("account");
+
     const onSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
 
@@ -30,7 +34,7 @@ const FundTransfer = (): ReactElement => {
             <Separator className="mt-2 mb-6" />
             <Card className="p-6">
                 <form onSubmit={onSubmit} className="grid gap-6">
-                    <AccountField id="from-account" label="From Account"/>
+                    <AccountField id="from-account" label="From Account" value={account ?? ''} />
 
                     <AccountField id="to-account" label="To Account" includeExternal/>
 

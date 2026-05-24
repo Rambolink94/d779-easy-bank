@@ -1,10 +1,10 @@
-import { RiAccountCircleFill, RiBankFill, RiBillFill, RiCurrencyFill, RiCustomerServiceFill, RiExchangeDollarLine } from "@remixicon/react";
+import { RiAccountCircleFill, RiBankFill, RiCashFill, RiCurrencyFill, RiCustomerServiceFill, RiExchangeDollarLine } from "@remixicon/react";
 import type { ReactElement } from "react";
 import Navigation, { type NavOption } from "./navigation";
 
 const navOptions: NavOption[] = [
 	{ title: 'Accounts', href: '/', icon: <RiCurrencyFill /> },
-	{ title: 'Bill Payment', href: '/bill-payment', icon: <RiBillFill /> },
+	{ title: 'Bill Payment', href: '/bill-payment', icon: <RiCashFill /> },
 	{ title: 'Fund Transfer', href: 'fund-transfer', icon: <RiExchangeDollarLine /> },
 	{ title: 'Customer Support', href: 'customer-support', icon: <RiCustomerServiceFill /> },
 ];

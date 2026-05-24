@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -18,11 +19,12 @@ const Accounts = (): ReactElement => {
             <h2 className="mx-auto text-xl">Accounts</h2>
             <Separator className="mt-2 mb-6" />
             <div className="flex flex-col gap-6">
-                {accounts.map(({ name, amount, accountNumber, transactions }) => (
+                {accounts.map(({ name, type, amount, accountNumber, transactions }) => (
                     <Card size="sm" key={name}>
                         <CardHeader>
-                            <CardTitle>
+                            <CardTitle className="flex gap-3">
                                 <p className="uppercase">{name} - {accountNumber}</p>
+                                <Badge variant={type === 'internal' ? 'default' : 'secondary'}>{type}</Badge>
                             </CardTitle>
                             <CardAction>
                                 <DropdownMenu>
@@ -36,7 +38,7 @@ const Accounts = (): ReactElement => {
                                             <RiFileDownloadLine />
                                             Download Latest Statement
                                         </DropdownMenuItem>
-                                        <NavLink to={`fund-transfer?${name}`}>
+                                        <NavLink to={`fund-transfer?account=${name}`}>
                                             <DropdownMenuItem>
                                                 <RiExchangeDollarLine />
                                                 Transfer Funds
@@ -50,26 +52,28 @@ const Accounts = (): ReactElement => {
                             <span className="text-3xl text-primary">
                                 {toCurrencyString(amount)}
                             </span>
-                            <Table className="mt-6">
-                                <TableBody>
-                                    {transactions.map(({ name, date, amount }) => (
-                                        <TableRow key={name}>
-                                            <TableCell className="py-4">{name}</TableCell>
-                                            <TableCell>{date.toLocaleTimeString()}</TableCell>
-                                            <TableCell className="text-right">{toCurrencyString(amount)}</TableCell>
+                            {transactions.length > 0 &&
+                                <Table className="mt-6">
+                                    <TableBody>
+                                        {transactions.map(({ name, date, amount }) => (
+                                            <TableRow key={name}>
+                                                <TableCell className="py-4">{name}</TableCell>
+                                                <TableCell>{date.toLocaleTimeString()}</TableCell>
+                                                <TableCell className="text-right">{toCurrencyString(amount)}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                    <TableFooter>
+                                        <TableRow>
+                                            <TableCell colSpan={3}>
+                                                <div className="w-full flex gap-2 justify-center items-center">
+                                                    See More <RiArrowDownSLine />
+                                                </div>
+                                            </TableCell>
                                         </TableRow>
-                                    ))}
-                                </TableBody>
-                                <TableFooter>
-                                    <TableRow>
-                                        <TableCell colSpan={3}>
-                                            <div className="w-full flex gap-2 justify-center items-center">
-                                                See More <RiArrowDownSLine />
-                                            </div>
-                                        </TableCell>
-                                    </TableRow>
-                                </TableFooter>
-                            </Table>
+                                    </TableFooter>
+                                </Table>
+                            }
                         </CardContent>
                     </Card>
                 ))}

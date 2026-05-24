@@ -146,7 +146,7 @@ const BillPayments = (): ReactElement => {
 
                     <DatePicker id="payment-date" label="Payment Date" />
 
-                    <Button>Transfer</Button>
+                    <Button>Submit Bill Payment</Button>
                 </form>
             </Card>
         </>
